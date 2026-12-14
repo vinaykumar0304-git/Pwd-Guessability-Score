@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Password Guestimate Score</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header>
+  <h1>Password Guestimate Score</h1>
+  <p>Check whether a password could be guessed by someone who knows you. Your password and details are never saved or logged.</p>
+</header>
+<main>
+  <section class="stack">
+    <div class="card">
+      <h2>1. Password to test</h2>
+      <div class="pwrow">
+        <input id="pw" type="password" autocomplete="off" spellcheck="false" placeholder="Type a candidate password">
+        <button class="secondary" id="toggle" type="button">Show</button>
+      </div>
+      <label class="plain"><input type="checkbox" id="breach" checked>
+        Check known data breaches (Have I Been Pwned; only the first 5 characters of a hash are sent)</label>
+    </div>
+
+    <div class="card">
+      <h2>2. Things people could know about you</h2>
+      <p class="note">Separate multiple entries with commas. Fill in only what applies.</p>
+      <div class="grid2">
+        <div><label>Your name / nicknames</label><textarea data-field="self"></textarea></div>
+        <div><label>Partner or spouse</label><textarea data-field="partner"></textarea></div>
+        <div><label>Children</label><textarea data-field="children"></textarea></div>
+        <div><label>Parents</label><textarea data-field="parents"></textarea></div>
+        <div><label>Siblings</label><textarea data-field="siblings"></textarea></div>
+        <div><label>Close friends</label><textarea data-field="friends"></textarea></div>
+        <div><label>Pets</label><textarea data-field="pets"></textarea></div>
+        <div><label>Places <span class="hint">(birthplace, hometown, school, street)</span></label><textarea data-field="places"></textarea></div>
+      </div>
+      <label>Other <span class="hint">(favourite team, car, employer, phone digits, house number)</span></label>
+      <textarea data-field="other"></textarea>
+
+      <label>Important dates</label>
+      <div id="dates"></div>
+      <button class="secondary" type="button" id="addDate">+ Add date</button>
+    </div>
+
+    <div class="card">
+      <h2>3. Your public profiles <span class="hint">(optional)</span></h2>
+      <p class="note">Paste links to <b>your own</b> public pages (personal site, public profile, blog). Only these pages are read; nothing else is searched. Many social networks block automated reading or need a login, so those may return nothing.</p>
+      <textarea id="urls" rows="3" placeholder="https://example.com/about-me&#10;https://github.com/yourname"></textarea>
+      <div class="mt8"><button class="secondary" type="button" id="fetch">Read my pages</button></div>
+      <div id="sources" class="note"></div>
+      <div id="chips" class="chips"></div>
+    </div>
+
+    <button id="score" type="button" class="big">Score password</button>
+  </section>
+
+  <section>
+    <div class="card" id="result"><h2>Result</h2><p class="note">Enter a password and press <b>Score password</b>.</p></div>
+  </section>
+</main>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
