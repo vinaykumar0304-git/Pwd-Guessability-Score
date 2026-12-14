@@ -97,6 +97,17 @@ def index():
     return resp
 
 
+@app.get("/favicon.ico")
+def favicon():
+    return app.send_static_file("favicon.ico")
+
+
+@app.get("/apple-touch-icon.png")
+@app.get("/apple-touch-icon-precomposed.png")
+def apple_touch_icon():
+    return app.send_static_file("icons/apple-touch-icon.png")
+
+
 @app.get("/api/visitors")
 def api_visitors():
     return jsonify(count=visitors.current())
