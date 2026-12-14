@@ -4,12 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Password Guestimate Score</title>
+<link rel="icon" type="image/svg+xml" href="/static/logo.svg">
+<meta name="description" content="Check whether a password could be guessed from your personal information.">
 <link rel="stylesheet" href="/static/app.css">
 </head>
 <body>
+<div class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="/">
+      <img src="/static/logo.svg" alt="" width="36" height="36">
+      <span><b>Password Guestimate</b> Score</span>
+    </a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <span class="visitors" title="Unique visitors, counted once per browser per day"><span class="dot"></span><span id="visitors">–</span> visitors</span>
+    </nav>
+  </div>
+</div>
 <header>
-  <h1>Password Guestimate Score</h1>
-  <p>Check whether a password could be guessed by someone who knows you. Your password and details are never saved or logged.</p>
+  <h1>Could someone who knows you guess your password?</h1>
+  <p>Score a password against your names, dates and places. Your password and details are never saved or logged.</p>
 </header>
 <main>
   <section class="stack">
@@ -60,6 +75,52 @@
     <div class="card" id="result"><h2>Result</h2><p class="note">Enter a password and press <b>Score password</b>.</p></div>
   </section>
 </main>
+
+<section id="about" class="info">
+  <div class="card">
+    <h2>About this tool</h2>
+    <p>Password Guestimate Score checks how easily a password could be guessed by someone who knows you or has looked you up online. Attackers using social engineering try the names of your children, partner, parents and pets, your birthday and anniversary, and the places you are linked to, often with simple tweaks. This tool tries the same things.</p>
+    <div class="cols">
+      <div>
+        <h3>What it does</h3>
+        <ul>
+          <li>Measures baseline strength: length, common passwords, dictionary words, keyboard patterns and sequences.</li>
+          <li>Looks for the personal details you enter inside the password, including leetspeak (<code>K4bir</code>), reversed text and many date formats (<code>1990</code>, <code>0312</code>, <code>march90</code>).</li>
+          <li>Reads public pages that you own, if you give their links, to find names, dates and places that are visible about you.</li>
+          <li>Optionally checks the Have I Been Pwned breach list using k-anonymity: only the first 5 characters of a hash of the password are sent.</li>
+          <li>Gives a score from 0 to 100, a clear verdict, the personal items it found and tips to improve.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>What it does not do</h3>
+        <ul>
+          <li>It does not store, log or share your password or personal details. Nothing is saved after the result is shown.</li>
+          <li>It does not search the internet or social networks for a person, and it does not log in to any account.</li>
+          <li>It does not read any page except the links you paste, and it never follows links from them.</li>
+          <li>It does not crack, recover or test passwords against real accounts.</li>
+          <li>It does not guarantee safety. A high score means the password is hard to guess, not that it can never be stolen. Use a unique password for every account and turn on two-factor authentication.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="info">
+  <div class="card">
+    <h2>Contact</h2>
+    <p class="note">Developed by</p>
+    <p class="dev-name">Tiruvaipeta Vinay Kumar</p>
+    <ul class="contact">
+      <li><span>Mobile</span><a href="tel:9908888296">9908888296</a></li>
+      <li><span>Email</span><a href="mailto:vinaykumar.t@gmail.com">vinaykumar.t@gmail.com</a></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <img src="/static/logo.svg" alt="" width="20" height="20">
+  <span>&copy; <span id="year">2026</span> Tiruvaipeta Vinay Kumar. All rights reserved.</span>
+</footer>
 
 <script src="/static/app.js"></script>
 </body>

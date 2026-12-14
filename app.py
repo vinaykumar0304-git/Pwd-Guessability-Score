@@ -15,6 +15,7 @@ from flask import Flask, jsonify, render_template, request
 from werkzeug.middleware.proxy_fix import ProxyFix
 
 from extractor import extract_from_urls
+import visitors
 from scorer import PersonalItem, score_password
 
 app = Flask(__name__)
@@ -88,7 +89,17 @@ def healthz():
 
 @app.get("/")
 def index():
-    return render_template("index.html")
+    resp = app.make_response(render_template("index.html"))
+    if not request.cookies.get(visitors.COOKIE):
+        visitors.record_visit()
+        resp.set_cookie(visitors.COOKIE, "1", max_age=visitors.COOKIE_MAX_AGE,
+                        secure=PRODUCTION, httponly=True, samesite="Lax")
+    return resp
+
+
+@app.get("/api/visitors")
+def api_visitors():
+    return jsonify(count=visitors.current())
 
 
 def _items_from_payload(data: dict) -> list[PersonalItem]:

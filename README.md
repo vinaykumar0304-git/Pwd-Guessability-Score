@@ -87,6 +87,14 @@ In production (`FLASK_ENV=production` or on Render) the app redirects HTTP to HT
 strict Content-Security-Policy, writes no access log, and rate-limits each IP
 (30 scores and 6 page reads a minute).
 
+## Visitor counter
+
+The count at the top right is the number of unique visitors, counted once per browser per day using a
+cookie that holds no personal data. Render's free plan has no persistent disk, so the count is stored
+in [Abacus](https://abacus.jasoncameron.dev), a free counter service that needs no account. Set
+`COUNTER_NAMESPACE`/`COUNTER_KEY` to start a separate count, or `COUNTER_URL` for another
+Abacus-compatible service. If the service is unreachable the counter shows a dash; the app keeps working.
+
 ## Files
 
 | File | What it does |
@@ -94,6 +102,7 @@ strict Content-Security-Policy, writes no access log, and rate-limits each IP
 | `app.py` | Flask app: page, `POST /api/score`, `POST /api/extract` |
 | `scorer.py` | Strength, variant generation, personal-info matching, HIBP check, final score |
 | `extractor.py` | Safe fetching of user-supplied URLs and token extraction |
+| `visitors.py` | Visitor counter |
 | `templates/index.html`, `static/` | Single-page UI (vanilla JS, no build step) |
 | `gunicorn.conf.py`, `Dockerfile`, `render.yaml` | Production config |
 | `tests/test_scorer.py` | Unit tests |

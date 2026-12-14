@@ -3,6 +3,7 @@
   * { box-sizing: border-box; }
   body { margin:0; font:15px/1.5 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--ink); }
   header { padding:28px 20px 8px; max-width:1100px; margin:auto; }
+  html { scroll-behavior:smooth; }
   header h1 { margin:0 0 4px; font-size:24px; }
   header p { margin:0; color:var(--muted); }
   main { max-width:1100px; margin:auto; padding:16px 20px 40px; display:grid; grid-template-columns: 1.1fr 1fr; gap:20px; }
@@ -45,3 +46,31 @@
   button.big { width:100%; padding:12px; font-size:16px; }
   .mt18 { margin-top:18px; }
   .full { width:100%; }
+  .topbar { background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:10; }
+  .topbar-in { max-width:1100px; margin:auto; padding:10px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .brand { display:flex; align-items:center; gap:10px; color:#14256b; text-decoration:none; font-size:17px; letter-spacing:.2px; }
+  .brand b { font-weight:700; }
+  nav { display:flex; align-items:center; gap:18px; font-size:14px; }
+  nav a { color:var(--ink); text-decoration:none; }
+  nav a:hover { color:var(--accent); }
+  .visitors { display:inline-flex; align-items:center; gap:6px; background:#eef1f8; border-radius:999px; padding:4px 12px; color:var(--muted); font-variant-numeric:tabular-nums; }
+  .visitors #visitors { color:var(--ink); font-weight:600; }
+  .dot { width:7px; height:7px; border-radius:50%; background:var(--good); }
+  @media (max-width: 560px) { .brand span { display:none; } nav { gap:12px; } }
+  #result { top:72px; }
+  .info { max-width:1100px; margin:0 auto; padding:0 20px 20px; scroll-margin-top:70px; }
+  .info h3 { font-size:14px; margin:14px 0 4px; }
+  .info p { margin:0 0 8px; }
+  .info li { margin:4px 0; }
+  .cols { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  @media (max-width: 760px) { .cols { grid-template-columns:1fr; } }
+  code { background:#eef1f8; border-radius:4px; padding:0 4px; font-size:13px; }
+  .dev-name { font-size:18px; font-weight:700; }
+  .contact { list-style:none; padding:0; margin:6px 0 0; }
+  .contact li { display:flex; gap:12px; }
+  .contact span { width:60px; color:var(--muted); }
+  .contact a { color:var(--accent); text-decoration:none; }
+  footer { border-top:1px solid var(--line); background:#fff; padding:16px 20px; display:flex; justify-content:center; align-items:center; gap:8px; color:var(--muted); font-size:13px; }
+  body { display:flex; flex-direction:column; min-height:100vh; }
+  body > * { width:100%; }
+  footer { margin-top:auto; }

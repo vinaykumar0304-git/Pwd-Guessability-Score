@@ -68,3 +68,22 @@ def test_hibp_parsing(monkeypatch):
     res = scorer.score_password("hunter2", [], check_breach=True)
     assert res.breach["count"] == 17043 and res.score <= 5
     assert sent["url"].endswith(hashlib.sha1(b"hunter2").hexdigest().upper()[:5])  # only prefix sent
+
+
+def test_visitor_counter(monkeypatch):
+    import visitors, app as appmod
+    calls = []
+    def fake(action):
+        calls.append(action); return 41 if action == "get" else 42
+    monkeypatch.setattr(visitors, "_call", fake)
+    monkeypatch.setattr(visitors, "_cache", {"value": None, "at": 0.0})
+    c = appmod.app.test_client()
+    r = c.get("/")
+    assert visitors.COOKIE in r.headers.get("Set-Cookie", "")
+    import time; time.sleep(0.2)
+    assert "hit" in calls
+    assert c.get("/api/visitors").get_json()["count"] == 42
+    calls.clear()
+    c.get("/")  # cookie set: not counted again
+    time.sleep(0.1)
+    assert "hit" not in calls

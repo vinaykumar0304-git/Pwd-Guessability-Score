@@ -95,3 +95,8 @@ $("#score").onclick = async () => {
   $("#score").disabled = false; $("#score").textContent = "Score password";
 };
 $("#pw").addEventListener("keydown", e => { if (e.key === "Enter") $("#score").click(); });
+
+document.getElementById("year").textContent = new Date().getFullYear();
+fetch("/api/visitors").then(r => r.json()).then(d => {
+  if (typeof d.count === "number") document.getElementById("visitors").textContent = d.count.toLocaleString();
+}).catch(() => {});
